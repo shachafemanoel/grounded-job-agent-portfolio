@@ -1,0 +1,95 @@
+{
+  "job": {
+    "id": "synthetic-python-demo",
+    "company": "Synthetic Example Company",
+    "title": "Junior Python Backend Developer",
+    "location": "",
+    "url": "",
+    "years_required": 0.0,
+    "requirements": [
+      {
+        "text": "Python",
+        "kind": "must"
+      },
+      {
+        "text": "REST API development",
+        "kind": "must"
+      },
+      {
+        "text": "SQL and PostgreSQL",
+        "kind": "must"
+      },
+      {
+        "text": "Kafka",
+        "kind": "nice"
+      }
+    ]
+  },
+  "tier": "fit",
+  "cap_reasons": [],
+  "assessment": {
+    "requirements": [
+      {
+        "requirement": "Python",
+        "status": "met",
+        "evidence_ids": [
+          "E36",
+          "E21",
+          "E17",
+          "E19",
+          "E8",
+          "E18"
+        ],
+        "note": "technologies: python"
+      },
+      {
+        "requirement": "REST API development",
+        "status": "met",
+        "evidence_ids": [
+          "E8",
+          "E4"
+        ],
+        "note": "technologies: rest api"
+      },
+      {
+        "requirement": "SQL and PostgreSQL",
+        "status": "met",
+        "evidence_ids": [
+          "E5",
+          "E14"
+        ],
+        "note": "technologies: postgresql, sql"
+      },
+      {
+        "requirement": "Kafka",
+        "status": "gap",
+        "evidence_ids": [],
+        "note": "technologies: kafka"
+      }
+    ],
+    "tier": "fit",
+    "score": 8,
+    "summary": "Keyword baseline: 0 must-have gap(s)."
+  },
+  "unsupported_claims": [],
+  "quality_gate": {
+    "checked_at": "2026-11-03T12:37:48.953619+00:00",
+    "file": "Demo Candidate.pdf",
+    "sha256": "6b17bd2241e1086097b4f623ffedfb41884070e39094150b160d0ae80a518f81",
+    "pages": 1,
+    "checks": {
+      "not_encrypted": true,
+      "selectable_text": true,
+      "text_matches_source_in_order": true,
+      "name_present": true,
+      "email_present": true,
+      "links_preserved": true,
+      "fonts_embedded": true,
+      "at_most_2_pages": true,
+      "claims_grounded": true
+    },
+    "passed": true,
+    "employer_ats_tested": false
+  },
+  "status": "awaiting_human_review"
+}

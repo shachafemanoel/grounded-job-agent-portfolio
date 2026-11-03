@@ -1,0 +1,12 @@
+{
+  "id": "synthetic-python-demo",
+  "company": "Synthetic Example Company",
+  "title": "Junior Python Backend Developer",
+  "years_required": 0,
+  "requirements": [
+    {"text": "Python", "kind": "must"},
+    {"text": "REST API development", "kind": "must"},
+    {"text": "SQL and PostgreSQL", "kind": "must"},
+    {"text": "Kafka", "kind": "nice"}
+  ]
+}

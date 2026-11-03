@@ -1,0 +1,20 @@
+{
+  "python": "3.13.7",
+  "direct_dependencies": {
+    "anthropic": "2.4.0",
+    "numpy": "2.5.4",
+    "pydantic": "2.14.2",
+    "pypdf": "6.21.4",
+    "reportlab": "5.1.0",
+    "pillow": "13.0.0",
+    "pytest": "9.2.0",
+    "fastembed": "0.9.1"
+  },
+  "known_vulnerability_check": {
+    "source": "https://api.osv.dev/v1/querybatch",
+    "date": "2026-11-03",
+    "packages_checked": 50,
+    "findings": [],
+    "limits": "Known vulnerability matches only; not a malware, reachability or license audit."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "embedder": "paraphrase-multilingual-MiniLM-L12-v2",
+  "library_size": 36,
+  "avg_items_sent_per_job": 9.9,
+  "en": {
+    "queries": 30,
+    "recall@3": 0.572,
+    "hit@3": 0.9,
+    "mrr": 0.822
+  },
+  "he": {
+    "queries": 6,
+    "recall@3": 0.667,
+    "hit@3": 1.0,
+    "mrr": 0.917
+  }
+}

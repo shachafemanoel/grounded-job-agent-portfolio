@@ -1,0 +1,6 @@
+{"id": "he-rest", "query": "ניסיון בפיתוח ממשקי REST בפייתון", "relevant": ["E8", "E25"]}
+{"id": "he-cv", "query": "זיהוי אובייקטים בזמן אמת עם YOLO", "relevant": ["E6", "E19"]}
+{"id": "he-automation", "query": "בניית אוטומציות עם Copilot Studio", "relevant": ["E3", "E32"]}
+{"id": "he-llm", "query": "פיתוח סוכן מבוסס מודל שפה כולל בדיקות הערכה", "relevant": ["E2", "E22", "E20"]}
+{"id": "he-sql", "query": "תכנון מסדי נתונים וכתיבת שאילתות SQL", "relevant": ["E14", "E5"]}
+{"id": "he-clients", "query": "עבודה מול לקוחות וספקים ואיסוף דרישות", "relevant": ["E4", "E34", "E33"]}

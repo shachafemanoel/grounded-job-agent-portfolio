@@ -1,0 +1,17 @@
+{
+  "embedder": "hashing",
+  "library_size": 36,
+  "avg_items_sent_per_job": 10.2,
+  "en": {
+    "queries": 30,
+    "recall@3": 0.55,
+    "hit@3": 0.8,
+    "mrr": 0.631
+  },
+  "he": {
+    "queries": 6,
+    "recall@3": 0.333,
+    "hit@3": 0.5,
+    "mrr": 0.46
+  }
+}

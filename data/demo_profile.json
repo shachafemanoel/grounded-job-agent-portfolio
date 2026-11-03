@@ -1,0 +1,244 @@
+{
+  "name": "Demo Candidate",
+  "email": "demo.candidate@example.com",
+  "links": [
+    "https://github.com/demo-candidate"
+  ],
+  "years_professional": 0.5,
+  "evidence": [
+    {
+      "id": "E1",
+      "claim": "B.Sc. in Computer Science (2025); coursework in machine learning, deep learning, algorithms, operating systems and databases.",
+      "skills": []
+    },
+    {
+      "id": "E2",
+      "claim": "Building an LLM agent that classifies supplier updates for an operations team; evaluated with a Q&A test set, tested in a dev environment, with human approval before any output is sent.",
+      "skills": [
+        "python",
+        "evals"
+      ]
+    },
+    {
+      "id": "E3",
+      "claim": "Built Copilot Studio automations, now in use, for monitoring, issue detection and reporting.",
+      "skills": [
+        "copilot studio"
+      ]
+    },
+    {
+      "id": "E4",
+      "claim": "Coordinating an integration between a vendor's system and an internal inventory system with the software vendor and the security team (in progress); translate business needs into data mappings and acceptance criteria.",
+      "skills": [
+        "rest apis"
+      ]
+    },
+    {
+      "id": "E5",
+      "claim": "Freelance: built the backend of an order-management platform with Node.js, PostgreSQL, Redis and JWT authentication, plus a React frontend; integrated order intake from WordPress.",
+      "skills": [
+        "node.js",
+        "postgresql",
+        "redis",
+        "react"
+      ]
+    },
+    {
+      "id": "E6",
+      "claim": "Capstone: real-time object detection web app; trained a custom YOLO model and exported it to ONNX to run in the browser.",
+      "skills": [
+        "yolo",
+        "onnx",
+        "javascript"
+      ]
+    },
+    {
+      "id": "E7",
+      "claim": "Invoice-processing MVP: collects invoices from Gmail, extracts fields with OCR and an LLM, stores records in Firebase, with a human review step.",
+      "skills": [
+        "python"
+      ]
+    },
+    {
+      "id": "E8",
+      "claim": "Writes Python services with FastAPI and REST APIs in personal projects; uses Docker and Linux daily.",
+      "skills": [
+        "python",
+        "fastapi",
+        "docker",
+        "linux"
+      ]
+    },
+    {
+      "id": "E9",
+      "claim": "Uses Claude Code, Codex and Cursor daily for development and code review.",
+      "skills": []
+    },
+    {
+      "id": "E10",
+      "claim": "Coursework data projects in Python with NumPy, Pandas, scikit-learn and OpenCV.",
+      "skills": [
+        "python",
+        "scikit-learn",
+        "opencv"
+      ]
+    },
+    {
+      "id": "E11",
+      "claim": "Four years as an operations manager coordinating staff, schedules and vendors (non-technical role).",
+      "skills": []
+    },
+    {
+      "id": "E12",
+      "claim": "Hebrew native; English at professional working proficiency.",
+      "skills": []
+    },
+    {
+      "id": "E13",
+      "claim": "Operating systems course project: implemented a simple Unix shell and a process scheduler in C.",
+      "skills": []
+    },
+    {
+      "id": "E14",
+      "claim": "Databases course: designed a normalized relational schema and wrote SQL queries and views for a library system.",
+      "skills": [
+        "sql"
+      ]
+    },
+    {
+      "id": "E15",
+      "claim": "Algorithms course: implemented graph search and dynamic programming solutions in Python.",
+      "skills": [
+        "python"
+      ]
+    },
+    {
+      "id": "E16",
+      "claim": "Team capstone: split work across a four-person team, ran weekly demos and reviewed pull requests on GitHub.",
+      "skills": []
+    },
+    {
+      "id": "E17",
+      "claim": "Object-oriented retail management system in Python with classes for inventory, orders and customers.",
+      "skills": [
+        "python"
+      ]
+    },
+    {
+      "id": "E18",
+      "claim": "Hotel booking cancellation prediction: trained and evaluated classifiers with Pandas and scikit-learn.",
+      "skills": [
+        "python",
+        "scikit-learn"
+      ]
+    },
+    {
+      "id": "E19",
+      "claim": "Coin counting app: real-time detection with YOLO and OpenCV, with Python utilities for frame extraction and dataset organisation.",
+      "skills": [
+        "yolo",
+        "opencv",
+        "python"
+      ]
+    },
+    {
+      "id": "E20",
+      "claim": "Personal job-search agent: a scheduled workflow that scans job posts daily, removes duplicates and scores requirements against an evidence library.",
+      "skills": [
+        "python"
+      ]
+    },
+    {
+      "id": "E21",
+      "claim": "Python quality gate that checks generated PDF documents for text extraction, links and embedded fonts before use.",
+      "skills": [
+        "python"
+      ]
+    },
+    {
+      "id": "E22",
+      "claim": "Wrote 22 synthetic acceptance cases for an agent pilot before running it.",
+      "skills": []
+    },
+    {
+      "id": "E23",
+      "claim": "Wrote system prompts that return JSON matching a schema for a document extraction pipeline.",
+      "skills": []
+    },
+    {
+      "id": "E24",
+      "claim": "Implemented Google sign-in and JWT-based sessions for a web app.",
+      "skills": []
+    },
+    {
+      "id": "E25",
+      "claim": "Received orders from a WordPress site through webhooks into a custom backend.",
+      "skills": []
+    },
+    {
+      "id": "E26",
+      "claim": "Writes Bash scripts on Linux for backups and log rotation.",
+      "skills": [
+        "linux"
+      ]
+    },
+    {
+      "id": "E27",
+      "claim": "Set up a GitHub Actions pipeline that runs the test suite on every push.",
+      "skills": [
+        "ci/cd"
+      ]
+    },
+    {
+      "id": "E28",
+      "claim": "Deep learning course: trained a convolutional image classifier with TensorFlow and Keras.",
+      "skills": [
+        "tensorflow"
+      ]
+    },
+    {
+      "id": "E29",
+      "claim": "Ran model inference in the browser with TensorFlow.js for the capstone detection app.",
+      "skills": [
+        "javascript"
+      ]
+    },
+    {
+      "id": "E30",
+      "claim": "Built shift schedules and inventory spreadsheets for a 30-person retail store.",
+      "skills": []
+    },
+    {
+      "id": "E31",
+      "claim": "Earlier operations role: coordinated logistics and reporting under time pressure.",
+      "skills": []
+    },
+    {
+      "id": "E32",
+      "claim": "Trained non-technical colleagues on new automation tools and wrote short user guides.",
+      "skills": []
+    },
+    {
+      "id": "E33",
+      "claim": "Presented project results to managers and suppliers in Hebrew and English.",
+      "skills": []
+    },
+    {
+      "id": "E34",
+      "claim": "Handled vendor communication for a software integration, including the security team's review requirements.",
+      "skills": []
+    },
+    {
+      "id": "E35",
+      "claim": "Built a Firebase-backed admin dashboard with role-based access.",
+      "skills": []
+    },
+    {
+      "id": "E36",
+      "claim": "Volunteered teaching Python basics to high-school students.",
+      "skills": [
+        "python"
+      ]
+    }
+  ]
+}

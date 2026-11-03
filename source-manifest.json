@@ -1,0 +1,140 @@
+{
+  "source_commit": "ab79aaecafa7263679baccd5063d778e74a92819",
+  "exported_files": [
+    {
+      "path": ".env.example",
+      "sha256": "3c80bea904cb5599679ff88b9e0b09a5469f3a0fb47f735256303a2dc9a2253f"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "08954a46bebe6ea9b18bfd001f262864d8267106b447755b307b2f5e80de6ace"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "f7c9805561a489d3692640f71bfa9888f91deb44e23e6ba031c306fbaad621d6"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "6f299291d546f1d8e46e73d5c87d84caba35a328539216e07906e04a1ff54f27"
+    },
+    {
+      "path": "README.md",
+      "sha256": "0923cdd5ad87a7503444be2d4df9837af9c3b5d079cc0fb674ae38c4dec192bd"
+    },
+    {
+      "path": "data/demo_profile.json",
+      "sha256": "e19685966bdf64551c5e9012abe63f87f54662ed0bd7a8e84a398d892c64c9a6"
+    },
+    {
+      "path": "evals/fit_cases.jsonl",
+      "sha256": "824dda70bded7389cd4d182c65902c2889c0f92c0a01313ec87dd5070f970850"
+    },
+    {
+      "path": "evals/retrieval_queries_he.jsonl",
+      "sha256": "6894be1ad36c046422cdde9862185711dad9908324133e76ff391ecf96537786"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "535cd9994b0faf4a94727f6530c0da5d897868eee99c612f78b0c41ab5504028"
+    },
+    {
+      "path": "scripts/build_static_demo.py",
+      "sha256": "01146a0a59ec9f09f5e2abc8eed434454eb0e34237a4abada2f4f9492a96c86b"
+    },
+    {
+      "path": "scripts/static_demo.html",
+      "sha256": "0a8a581a64e10beb7766b466774823480d9ac8769ec3894c91a32585aa9fd8a2"
+    },
+    {
+      "path": "src/jobagent/__init__.py",
+      "sha256": "6b588cd8f0baeead49b79774ca35b43dd1a6292764a781feed1d8e1bcdfe97a8"
+    },
+    {
+      "path": "src/jobagent/cli.py",
+      "sha256": "380e4239c8304c8bb4ef238dc81b0633338ab0fe6f4d5c20796402bf3653d5bd"
+    },
+    {
+      "path": "src/jobagent/evals.py",
+      "sha256": "5099cf1c4020d50b210a794c15680081df8659d69ef317441cf1a2c6f6c61c27"
+    },
+    {
+      "path": "src/jobagent/grounding.py",
+      "sha256": "7282dd41aa2a503c2eabc6db723837aa44a2847dcf1922e8de11521798c471e4"
+    },
+    {
+      "path": "src/jobagent/ingest.py",
+      "sha256": "8e28cc37ab5ef28e41c4cc642a71040cafc69bcd05c377d37097eeaff7f56075"
+    },
+    {
+      "path": "src/jobagent/models.py",
+      "sha256": "7627ae5526199607ae1fe8373892cd3098ac67e8d0def630820392c8a3bf5a15"
+    },
+    {
+      "path": "src/jobagent/pdf.py",
+      "sha256": "410d3a612fdf5c9fea7a1009e5cef7c748bbd3170d9bb435274797b8ab7c1cd3"
+    },
+    {
+      "path": "src/jobagent/pipeline.py",
+      "sha256": "deb380d2e3cf0983cecaa0c1645133cf6c2adde3846a384d18a9aebf9b2d77df"
+    },
+    {
+      "path": "src/jobagent/providers.py",
+      "sha256": "ee62d029a78191484203b7ef16f5ce3718deddf04eaad8c7ad64b0de57db426a"
+    },
+    {
+      "path": "src/jobagent/quality_gate.py",
+      "sha256": "b24296ca92a729162985b97ac3ecf25aaa89687f7d025524bc2ce71048213002"
+    },
+    {
+      "path": "src/jobagent/retrieval.py",
+      "sha256": "fd04b4815cc3159964f5cb86325f7cf1bd8b6e0fccd14e13d95c24c50ac828b3"
+    },
+    {
+      "path": "src/jobagent/retrieval_eval.py",
+      "sha256": "c2b2de5341d64de13cb652e78e85ab4a11dc34b3667f2d6f424d76cdac9ae007"
+    },
+    {
+      "path": "tests/conftest.py",
+      "sha256": "279e0e0192e1a99daf4aa56264b73378bfa9ba06fb7bfd0614b184dbad0f0bd1"
+    },
+    {
+      "path": "tests/test_evals.py",
+      "sha256": "7682a7299f5f871955ccfa620350eab61f06b38a171525cf6762706641a6b920"
+    },
+    {
+      "path": "tests/test_grounding.py",
+      "sha256": "467bf760a03acf9e655b2ee45ef17a41813e4d60f47eb3c093a0d5d406426870"
+    },
+    {
+      "path": "tests/test_ingest.py",
+      "sha256": "af01aa2fe3f8d4b669ce0e2bc98f1fc5445ad52707e0ac329522511c377ee6bc"
+    },
+    {
+      "path": "tests/test_providers.py",
+      "sha256": "212c61dcc9b17f3b1a345aaec44aaada0fe635247fbffe95f6bde4b2180ea431"
+    },
+    {
+      "path": "tests/test_quality_gate.py",
+      "sha256": "41d91eb10d1699d8787a6a990eb22d43a93006de393fc511f89628907f1eb903"
+    },
+    {
+      "path": "tests/test_retrieval.py",
+      "sha256": "5128dd98fd13a5410540a12cd59c6fbdd859872208349c156a16b61ba07b7c5d"
+    }
+  ],
+  "adaptations": [
+    "English documentation and bounded grounding claims",
+    "Static demo defaults to lexical retrieval without model download",
+    "Public repository links and CI action versions",
+    "Synthetic CLI fixture",
+    "Pillow >=13 for published security fixes"
+  ],
+  "excluded": [
+    "Original Git history",
+    "Private profiles and application records",
+    "Credentials and local environment files",
+    "Original generated outputs and caches",
+    "Gradio interface and hosting packager: dependency conflict with Pillow security fixes"
+  ],
+  "license": "MIT, unchanged"
+}

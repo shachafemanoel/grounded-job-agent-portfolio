@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grounded Job Agent</title>
+<style>
+:root {
+  --bg: #f7f7f5; --surface: #ffffff; --text: #1d1d1b; --muted: #66665f; --line: #e3e2dc;
+  --accent: #184c70; --accent-soft: #e6eef4;
+  --ok: #1f7a4d; --ok-soft: #e3f3ea; --warn: #8a5a00; --warn-soft: #fbf0d9;
+  --bad: #a23a2a; --bad-soft: #fbe6e2;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #151614; --surface: #1e1f1c; --text: #ecebe6; --muted: #a4a39b; --line: #33342f;
+    --accent: #8fbbe0; --accent-soft: #23313c;
+    --ok: #7fd1a4; --ok-soft: #1d3326; --warn: #e8c071; --warn-soft: #3a3020;
+    --bad: #f0a091; --bad-soft: #3d2420;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+main { max-width: 1040px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 28px; margin: 0 0 6px; letter-spacing: -0.01em; }
+h2 { font-size: 19px; margin: 40px 0 12px; }
+h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 10px; }
+p.lead { color: var(--muted); max-width: 720px; margin: 0 0 20px; }
+a { color: var(--accent); }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 20px 0 8px; }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.step b { display: block; font-size: 14px; }
+.step span { color: var(--muted); font-size: 13px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.tabs button { font: inherit; font-size: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--text);
+  padding: 7px 12px; border-radius: 999px; cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+.verdict { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 16px; }
+.verdict .job { font-size: 17px; font-weight: 600; }
+.badge { display: inline-block; font-size: 12.5px; font-weight: 600; padding: 2px 9px; border-radius: 999px; }
+.fit, .met { background: var(--ok-soft); color: var(--ok); }
+.near, .partial { background: var(--warn-soft); color: var(--warn); }
+.stretch, .no_fit, .gap { background: var(--bad-soft); color: var(--bad); }
+.note { color: var(--muted); font-size: 13.5px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: start; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted);
+  font-weight: 600; border-bottom: 1px solid var(--line); padding: 6px 8px; }
+td { border-bottom: 1px solid var(--line); padding: 8px; vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+.id { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--accent-soft); color: var(--accent);
+  padding: 1px 6px; border-radius: 5px; margin: 0 3px 3px 0; display: inline-block; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+ul.plain { list-style: none; padding: 0; margin: 0; }
+ul.plain li { padding: 6px 0; border-bottom: 1px solid var(--line); }
+ul.plain li:last-child { border-bottom: 0; }
+.check { display: flex; gap: 8px; padding: 3px 0; font-size: 14px; }
+.check .mark { width: 18px; font-weight: 700; }
+.pass { color: var(--ok); } .failc { color: var(--bad); }
+.flag { color: var(--bad); font-weight: 600; }
+.mono { font: 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); }
+footer { margin-top: 40px; color: var(--muted); font-size: 13px; }
+@media (max-width: 760px) {
+  .steps { grid-template-columns: 1fr 1fr; }
+  .grid { grid-template-columns: 1fr; }
+  h1 { font-size: 24px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>Grounded Job Agent</h1>
+  <p class="lead">An evidence-backed job-fit and CV preparation pipeline using a <strong>synthetic candidate</strong>.
+    Draft bullets cite evidence IDs and code checks recognized technology terms. These are bounded checks,
+    not a general truth detector. A person reviews each package; the agent never submits applications.</p>
+  <div class="steps">
+    <div class="step"><b>1 · Retrieve</b><span>Local lexical retrieval selects evidence for each requirement.</span></div>
+    <div class="step"><b>2 · Assess</b><span>Each requirement is met, partial or a gap, with cited evidence. Hard gaps cap the tier.</span></div>
+    <div class="step"><b>3 · Tailor</b><span>Bullets cite evidence IDs; unsupported recognized technologies block the package.</span></div>
+    <div class="step"><b>4 · Gate</b><span>PDF checks bound to the file hash, then human approval.</span></div>
+  </div>
+
+  <h2>Example runs</h2>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="card" id="panel"></div>
+
+  <h2>What happens to an invented line</h2>
+  <p class="note">This hand-authored negative example adds Kafka and an uncited responsibility. It shows the checker responding to those inputs, not a measured LLM failure rate:</p>
+  <div class="card" id="fabricated"></div>
+
+  <footer id="footer"></footer>
+</main>
+<script>
+const DATA = {"examples": [{"id": "junior-python", "title": "Junior Python Backend Developer", "company": "Fintech", "years": 1, "tier": "fit", "model_tier": "fit", "cap_reasons": [], "score": 8, "requirements": [{"text": "Python", "kind": "must", "status": "met", "evidence": ["E36", "E21", "E17", "E8", "E19"]}, {"text": "SQL and PostgreSQL", "kind": "must", "status": "met", "evidence": ["E5", "E14"]}, {"text": "REST API development", "kind": "must", "status": "met", "evidence": ["E8", "E4"]}, {"text": "Docker", "kind": "must", "status": "met", "evidence": ["E8"]}, {"text": "Kafka", "kind": "nice", "status": "gap", "evidence": []}], "retrieved": [{"id": "E36", "claim": "Volunteered teaching Python basics to high-school students."}, {"id": "E21", "claim": "Python quality gate that checks generated PDF documents for text extraction, links and embedded fonts before use."}, {"id": "E17", "claim": "Object-oriented retail management system in Python with classes for inventory, orders and customers."}, {"id": "E5", "claim": "Freelance: built the backend of an order-management platform with Node.js, PostgreSQL, Redis and JWT authentication, plus a React frontend; integrated order intake from WordPress."}, {"id": "E8", "claim": "Writes Python services with FastAPI and REST APIs in personal projects; uses Docker and Linux daily."}, {"id": "E9", "claim": "Uses Claude Code, Codex and Cursor daily for development and code review."}, {"id": "E19", "claim": "Coin counting app: real-time detection with YOLO and OpenCV, with Python utilities for frame extraction and dataset organisation."}, {"id": "E4", "claim": "Coordinating an integration between a vendor's system and an internal inventory system with the software vendor and the security team (in progress); translate business needs into data mappings and acceptance criteria."}, {"id": "E14", "claim": "Databases course: designed a normalized relational schema and wrote SQL queries and views for a library system."}, {"id": "E33", "claim": "Presented project results to managers and suppliers in Hebrew and English."}, {"id": "E23", "claim": "Wrote system prompts that return JSON matching a schema for a document extraction pipeline."}, {"id": "E35", "claim": "Built a Firebase-backed admin dashboard with role-based access."}], "cv": "# Demo Candidate\n\nSoftware Engineer | docker, postgresql, python\n\ndemo.candidate@example.com | [github.com/demo-candidate](https://github.com/demo-candidate)\n\n## Summary\n\nDemo Candidate: evidence-backed experience selected for this role.\n\n## Relevant experience\n\n- Writes Python services with FastAPI and REST APIs in personal projects; uses Docker and Linux daily.\n- Freelance: built the backend of an order-management platform with Node.js, PostgreSQL, Redis and JWT authentication, plus a React frontend; integrated order intake from WordPress.\n- Volunteered teaching Python basics to high-school students.\n- Python quality gate that checks generated PDF documents for text extraction, links and embedded fonts before use.\n- Object-oriented retail management system in Python with classes for inventory, orders and customers.\n", "bullets": [{"text": "Writes Python services with FastAPI and REST APIs in personal projects; uses Docker and Linux daily.", "evidence": ["E8"]}, {"text": "Freelance: built the backend of an order-management platform with Node.js, PostgreSQL, Redis and JWT authentication, plus a React frontend; integrated order intake from WordPress.", "evidence": ["E5"]}, {"text": "Volunteered teaching Python basics to high-school students.", "evidence": ["E36"]}, {"text": "Python quality gate that checks generated PDF documents for text extraction, links and embedded fonts before use.", "evidence": ["E21"]}, {"text": "Object-oriented retail management system in Python with classes for inventory, orders and customers.", "evidence": ["E17"]}], "headline": "Software Engineer | docker, postgresql, python", "grounded": true, "gate": {"checked_at": "2026-11-03T14:27:05.765516+00:00", "file": "Demo Candidate.pdf", "sha256": "2aaefc69063b6fb99e52173dc3fad56f31719a872bf63de7d3541811a385235f", "pages": 1, "checks": {"not_encrypted": true, "selectable_text": true, "text_matches_source_in_order": true, "name_present": true, "email_present": true, "links_preserved": true, "fonts_embedded": true, "at_most_2_pages": true, "claims_grounded": true}, "passed": true, "employer_ats_tested": false}, "status": "awaiting_human_review", "pdf": "pdfs/junior-python.pdf"}, {"id": "fde-entry", "title": "Forward Deployed Engineer", "company": "Software services", "years": 0, "tier": "stretch", "model_tier": "stretch", "cap_reasons": ["must-have requirement is a gap"], "score": 4, "requirements": [{"text": "Proficiency in Python", "kind": "must", "status": "met", "evidence": ["E10", "E21", "E17", "E20", "E7"]}, {"text": "Developing and integrating REST APIs", "kind": "must", "status": "met", "evidence": ["E4"]}, {"text": "Working directly with customers to gather requirements", "kind": "must", "status": "gap", "evidence": []}, {"text": "Experience with RAG and vector databases", "kind": "nice", "status": "gap", "evidence": []}], "retrieved": [{"id": "E12", "claim": "Hebrew native; English at professional working proficiency."}, {"id": "E10", "claim": "Coursework data projects in Python with NumPy, Pandas, scikit-learn and OpenCV."}, {"id": "E4", "claim": "Coordinating an integration between a vendor's system and an internal inventory system with the software vendor and the security team (in progress); translate business needs into data mappings and acceptance criteria."}, {"id": "E21", "claim": "Python quality gate that checks generated PDF documents for text extraction, links and embedded fonts before use."}, {"id": "E14", "claim": "Databases course: designed a normalized relational schema and wrote SQL queries and views for a library system."}, {"id": "E17", "claim": "Object-oriented retail management system in Python with classes for inventory, orders and customers."}, {"id": "E20", "claim": "Personal job-search agent: a scheduled workflow that scans job posts daily, removes duplicates and scores requirements against an evidence library."}, {"id": "E1", "claim": "B.Sc. in Computer Science (2025); coursework in machine learning, deep learning, algorithms, operating systems and databases."}, {"id": "E5", "claim": "Freelance: built the backend of an order-management platform with Node.js, PostgreSQL, Redis and JWT authentication, plus a React frontend; integrated order intake from WordPress."}, {"id": "E7", "claim": "Invoice-processing MVP: collects invoices from Gmail, extracts fields with OCR and an LLM, stores records in Firebase, with a human review step."}, {"id": "E34", "claim": "Handled vendor communication for a software integration, including the security team's review requirements."}, {"id": "E27", "claim": "Set up a GitHub Actions pipeline that runs the test suite on every push."}], "cv": "# Demo Candidate\n\nSoftware Engineer | python, rest api\n\ndemo.candidate@example.com | [github.com/demo-candidate](https://github.com/demo-candidate)\n\n## Summary\n\nDemo Candidate: evidence-backed experience selected for this role.\n\n## Relevant experience\n\n- Coursework data projects in Python with NumPy, Pandas, scikit-learn and OpenCV.\n- Python quality gate that checks generated PDF documents for text extraction, links and embedded fonts before use.\n- Object-oriented retail management system in Python with classes for inventory, orders and customers.\n- Personal job-search agent: a scheduled workflow that scans job posts daily, removes duplicates and scores requirements against an evidence library.\n- Coordinating an integration between a vendor's system and an internal inventory system with the software vendor and the security team (in progress); translate business needs into data mappings and acceptance criteria.\n", "bullets": [{"text": "Coursework data projects in Python with NumPy, Pandas, scikit-learn and OpenCV.", "evidence": ["E10"]}, {"text": "Python quality gate that checks generated PDF documents for text extraction, links and embedded fonts before use.", "evidence": ["E21"]}, {"text": "Object-oriented retail management system in Python with classes for inventory, orders and customers.", "evidence": ["E17"]}, {"text": "Personal job-search agent: a scheduled workflow that scans job posts daily, removes duplicates and scores requirements against an evidence library.", "evidence": ["E20"]}, {"text": "Coordinating an integration between a vendor's system and an internal inventory system with the software vendor and the security team (in progress); translate business needs into data mappings and acceptance criteria.", "evidence": ["E4"]}], "headline": "Software Engineer | python, rest api", "grounded": true, "gate": {"checked_at": "2026-11-03T14:27:05.828511+00:00", "file": "Demo Candidate.pdf", "sha256": "937335def41524852ad3d99b61aa3b470725d2862002f6738c1e7cadaba2acad", "pages": 1, "checks": {"not_encrypted": true, "selectable_text": true, "text_matches_source_in_order": true, "name_present": true, "email_present": true, "links_preserved": true, "fonts_embedded": true, "at_most_2_pages": true, "claims_grounded": true}, "passed": true, "employer_ats_tested": false}, "status": "awaiting_human_review", "pdf": "pdfs/fde-entry.pdf"}, {"id": "node-kafka", "title": "Backend Node.js Developer", "company": "Banking integrator", "years": 2, "tier": "no_fit", "model_tier": "no_fit", "cap_reasons": ["must-have requirement is a gap", "requires 2 years, candidate has 0.5"], "score": 2, "requirements": [{"text": "2+ years of backend development with Node.js", "kind": "must", "status": "gap", "evidence": []}, {"text": "2+ years with Kafka or RabbitMQ", "kind": "must", "status": "gap", "evidence": []}, {"text": "2+ years developing microservices", "kind": "must", "status": "gap", "evidence": []}], "retrieved": [{"id": "E5", "claim": "Freelance: built the backend of an order-management platform with Node.js, PostgreSQL, Redis and JWT authentication, plus a React frontend; integrated order intake from WordPress."}, {"id": "E9", "claim": "Uses Claude Code, Codex and Cursor daily for development and code review."}, {"id": "E11", "claim": "Four years as an operations manager coordinating staff, schedules and vendors (non-technical role)."}, {"id": "E17", "claim": "Object-oriented retail management system in Python with classes for inventory, orders and customers."}, {"id": "E18", "claim": "Hotel booking cancellation prediction: trained and evaluated classifiers with Pandas and scikit-learn."}, {"id": "E25", "claim": "Received orders from a WordPress site through webhooks into a custom backend."}, {"id": "E19", "claim": "Coin counting app: real-time detection with YOLO and OpenCV, with Python utilities for frame extraction and dataset organisation."}, {"id": "E2", "claim": "Building an LLM agent that classifies supplier updates for an operations team; evaluated with a Q&A test set, tested in a dev environment, with human approval before any output is sent."}, {"id": "E8", "claim": "Writes Python services with FastAPI and REST APIs in personal projects; uses Docker and Linux daily."}], "cv": "# Demo Candidate\n\nSoftware Engineer | node.js\n\ndemo.candidate@example.com | [github.com/demo-candidate](https://github.com/demo-candidate)\n\n## Summary\n\nDemo Candidate: evidence-backed experience selected for this role.\n\n## Relevant experience\n\n- Freelance: built the backend of an order-management platform with Node.js, PostgreSQL, Redis and JWT authentication, plus a React frontend; integrated order intake from WordPress.\n- Uses Claude Code, Codex and Cursor daily for development and code review.\n- Four years as an operations manager coordinating staff, schedules and vendors (non-technical role).\n- Object-oriented retail management system in Python with classes for inventory, orders and customers.\n- Hotel booking cancellation prediction: trained and evaluated classifiers with Pandas and scikit-learn.\n", "bullets": [{"text": "Freelance: built the backend of an order-management platform with Node.js, PostgreSQL, Redis and JWT authentication, plus a React frontend; integrated order intake from WordPress.", "evidence": ["E5"]}, {"text": "Uses Claude Code, Codex and Cursor daily for development and code review.", "evidence": ["E9"]}, {"text": "Four years as an operations manager coordinating staff, schedules and vendors (non-technical role).", "evidence": ["E11"]}, {"text": "Object-oriented retail management system in Python with classes for inventory, orders and customers.", "evidence": ["E17"]}, {"text": "Hotel booking cancellation prediction: trained and evaluated classifiers with Pandas and scikit-learn.", "evidence": ["E18"]}], "headline": "Software Engineer | node.js", "grounded": true, "gate": {"checked_at": "2026-11-03T14:27:05.874913+00:00", "file": "Demo Candidate.pdf", "sha256": "be4a73682bc1109119694c0e2f91f53f69ba90e8af24dab99ca698ec0e1e3239", "pages": 1, "checks": {"not_encrypted": true, "selectable_text": true, "text_matches_source_in_order": true, "name_present": true, "email_present": true, "links_preserved": true, "fonts_embedded": true, "at_most_2_pages": true, "claims_grounded": true}, "passed": true, "employer_ats_tested": false}, "status": "awaiting_human_review", "pdf": "pdfs/node-kafka.pdf"}, {"id": "hebrew-junior", "title": "מפתח/ת Python ג'וניור", "company": "חברת תוכנה", "years": 0, "tier": "stretch", "model_tier": "stretch", "cap_reasons": ["must-have requirement is a gap"], "score": 4, "requirements": [{"text": "ניסיון בפיתוח ממשקי REST בפייתון", "kind": "must", "status": "gap", "evidence": []}, {"text": "זיהוי אובייקטים בזמן אמת עם YOLO", "kind": "must", "status": "met", "evidence": ["E6", "E19"]}, {"text": "עבודה מול לקוחות ואיסוף דרישות", "kind": "nice", "status": "gap", "evidence": []}], "retrieved": [{"id": "E36", "claim": "Volunteered teaching Python basics to high-school students."}, {"id": "E21", "claim": "Python quality gate that checks generated PDF documents for text extraction, links and embedded fonts before use."}, {"id": "E17", "claim": "Object-oriented retail management system in Python with classes for inventory, orders and customers."}, {"id": "E6", "claim": "Capstone: real-time object detection web app; trained a custom YOLO model and exported it to ONNX to run in the browser."}, {"id": "E19", "claim": "Coin counting app: real-time detection with YOLO and OpenCV, with Python utilities for frame extraction and dataset organisation."}, {"id": "E29", "claim": "Ran model inference in the browser with TensorFlow.js for the capstone detection app."}, {"id": "E33", "claim": "Presented project results to managers and suppliers in Hebrew and English."}, {"id": "E2", "claim": "Building an LLM agent that classifies supplier updates for an operations team; evaluated with a Q&A test set, tested in a dev environment, with human approval before any output is sent."}, {"id": "E4", "claim": "Coordinating an integration between a vendor's system and an internal inventory system with the software vendor and the security team (in progress); translate business needs into data mappings and acceptance criteria."}, {"id": "E28", "claim": "Deep learning course: trained a convolutional image classifier with TensorFlow and Keras."}, {"id": "E7", "claim": "Invoice-processing MVP: collects invoices from Gmail, extracts fields with OCR and an LLM, stores records in Firebase, with a human review step."}, {"id": "E30", "claim": "Built shift schedules and inventory spreadsheets for a 30-person retail store."}], "cv": "# Demo Candidate\n\nSoftware Engineer | python, yolo\n\ndemo.candidate@example.com | [github.com/demo-candidate](https://github.com/demo-candidate)\n\n## Summary\n\nDemo Candidate: evidence-backed experience selected for this role.\n\n## Relevant experience\n\n- Coin counting app: real-time detection with YOLO and OpenCV, with Python utilities for frame extraction and dataset organisation.\n- Volunteered teaching Python basics to high-school students.\n- Python quality gate that checks generated PDF documents for text extraction, links and embedded fonts before use.\n- Object-oriented retail management system in Python with classes for inventory, orders and customers.\n- Capstone: real-time object detection web app; trained a custom YOLO model and exported it to ONNX to run in the browser.\n", "bullets": [{"text": "Coin counting app: real-time detection with YOLO and OpenCV, with Python utilities for frame extraction and dataset organisation.", "evidence": ["E19"]}, {"text": "Volunteered teaching Python basics to high-school students.", "evidence": ["E36"]}, {"text": "Python quality gate that checks generated PDF documents for text extraction, links and embedded fonts before use.", "evidence": ["E21"]}, {"text": "Object-oriented retail management system in Python with classes for inventory, orders and customers.", "evidence": ["E17"]}, {"text": "Capstone: real-time object detection web app; trained a custom YOLO model and exported it to ONNX to run in the browser.", "evidence": ["E6"]}], "headline": "Software Engineer | python, yolo", "grounded": true, "gate": {"checked_at": "2026-11-03T14:27:05.926672+00:00", "file": "Demo Candidate.pdf", "sha256": "e8177f102e819b45668a34fc210c2691dbf3171ec75c95456aef10a7144606b7", "pages": 1, "checks": {"not_encrypted": true, "selectable_text": true, "text_matches_source_in_order": true, "name_present": true, "email_present": true, "links_preserved": true, "fonts_embedded": true, "at_most_2_pages": true, "claims_grounded": true}, "passed": true, "employer_ats_tested": false}, "status": "awaiting_human_review", "pdf": "pdfs/hebrew-junior.pdf"}], "fabricated": {"bullets": [{"text": "Built FastAPI services and ran them in Docker on Linux.", "evidence": ["E8"]}, {"text": "Built event-driven microservices on Kafka with FastAPI.", "evidence": ["E8"]}, {"text": "Led a team of five engineers.", "evidence": []}], "headline": "Backend Engineer | Python, Kafka", "unsupported": [{"text": "Built event-driven microservices on Kafka with FastAPI.", "term": "kafka"}, {"text": "Built event-driven microservices on Kafka with FastAPI.", "term": "microservices"}, {"text": "Backend Engineer | Python, Kafka", "term": "kafka"}], "uncited": ["Led a team of five engineers."], "ok": false}, "library_size": 36, "embedder": "hashing", "repo": "https://github.com/shachafemanoel/grounded-job-agent-portfolio"};
+const TIER = { fit: "Fit", near: "Near fit", stretch: "Stretch", no_fit: "No fit" };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const ids = list => list.length ? list.map(i => `<span class="id">${esc(i)}</span>`).join("") : '<span class="note">none</span>';
+
+function render(ex) {
+  const reqs = ex.requirements.map(r => `<tr><td dir="auto">${esc(r.text)}</td><td>${r.kind}</td>
+      <td><span class="badge ${r.status}">${r.status}</span></td><td>${ids(r.evidence)}</td></tr>`).join("");
+  const retrieved = ex.retrieved.map(i => `<li><span class="id">${i.id}</span> ${esc(i.claim)}</li>`).join("");
+  const bullets = ex.bullets.map(b => `<li>${esc(b.text)}<br>${ids(b.evidence)}</li>`).join("");
+  const checks = Object.entries(ex.gate.checks).map(([k, ok]) =>
+    `<div class="check"><span class="mark ${ok ? "pass" : "failc"}">${ok ? "✓" : "✗"}</span>${esc(k.replaceAll("_", " "))}</div>`).join("");
+  const cap = ex.cap_reasons.length
+    ? `<span class="note">Capped from ${TIER[ex.model_tier]}: ${esc(ex.cap_reasons.join("; "))}</span>` : "";
+  document.getElementById("panel").innerHTML = `
+    <div class="verdict">
+      <span class="job" dir="auto">${esc(ex.title)} · ${esc(ex.company)}</span>
+      <span class="badge ${ex.tier}">${TIER[ex.tier]}</span>
+      <span class="note">score ${ex.score}/10 · ${ex.years ? ex.years + "+ years asked" : "no years asked"} ·
+        ${ex.retrieved.length} of ${DATA.library_size} evidence items sent</span>
+      ${cap}
+    </div>
+    <table><thead><tr><th>Requirement</th><th>Kind</th><th>Status</th><th>Cited evidence</th></tr></thead><tbody>${reqs}</tbody></table>
+    <div class="grid">
+      <div><h3>Retrieved evidence</h3><ul class="plain">${retrieved}</ul></div>
+      <div><h3>Tailored CV · ${esc(ex.headline)}</h3><ul class="plain">${bullets}</ul>
+        <p class="note">${ex.grounded ? "✓ Recognized technology terms passed the evidence checks. Human review is required." : "✗ Grounding check failed."}</p></div>
+    </div>
+    <div class="grid">
+      <div><h3>PDF quality gate · ${ex.gate.passed ? "passed" : "failed"}</h3>${checks}</div>
+      <div><h3>Package</h3>
+        <p>Status <span class="mono">${esc(ex.status)}</span><br>
+        SHA-256 <span class="mono">${ex.gate.sha256.slice(0, 16)}…</span><br>
+        <a href="${ex.pdf}" target="_blank" rel="noopener">Open the generated PDF</a></p>
+        <p class="note">Approval is recorded only for this exact hash; a changed file must be regenerated.</p></div>
+    </div>`;
+}
+
+const tabs = document.getElementById("tabs");
+DATA.examples.forEach((ex, i) => {
+  const b = document.createElement("button");
+  b.setAttribute("role", "tab");
+  b.dir = "auto";
+  b.textContent = ex.title;
+  b.onclick = () => {
+    tabs.querySelectorAll("button").forEach(x => x.setAttribute("aria-selected", "false"));
+    b.setAttribute("aria-selected", "true");
+    render(ex);
+  };
+  tabs.appendChild(b);
+  if (i === 0) b.click();
+});
+
+const f = DATA.fabricated;
+const flagged = new Map();
+f.unsupported.forEach(u => flagged.set(u.text, [...(flagged.get(u.text) || []), u.term]));
+document.getElementById("fabricated").innerHTML = `
+  <table><thead><tr><th>Draft line</th><th>Cited</th><th>Check</th></tr></thead><tbody>
+  <tr><td>${esc(f.headline)} <span class="note">(headline)</span></td><td>whole library</td>
+    <td>${flagged.has(f.headline) ? `<span class="flag">not in evidence: ${flagged.get(f.headline).join(", ")}</span>` : '<span class="pass">✓</span>'}</td></tr>
+  ${f.bullets.map(b => {
+    const terms = flagged.get(b.text);
+    const uncited = f.uncited.includes(b.text);
+    const verdict = terms ? `<span class="flag">not in cited evidence: ${terms.join(", ")}</span>`
+      : uncited ? '<span class="flag">no evidence cited</span>' : '<span class="pass">✓</span>';
+    return `<tr><td>${esc(b.text)}</td><td>${ids(b.evidence)}</td><td>${verdict}</td></tr>`;
+  }).join("")}
+  </tbody></table>
+  <p class="note">${f.ok ? "" : "Result: the package is blocked (<span class=\"mono\">blocked_ungrounded_claims</span>) and never reaches review."}</p>`;
+
+document.getElementById("footer").innerHTML = `Synthetic candidate. These runs use the keyword baseline with
+  <span class="mono">${esc(DATA.embedder)}</span> retrieval, so no API key or paid model is involved. No live LLM evaluation is claimed.
+  <a href="${DATA.repo}">Source code</a>.`;
+</script>
+</body>
+</html>

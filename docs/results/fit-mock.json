@@ -1,0 +1,294 @@
+{
+  "summary": {
+    "cases": 16,
+    "errors": 0,
+    "tier_accuracy": 0.75,
+    "gap_recall": 0.95,
+    "false_gaps": 13,
+    "tier_caps_applied": 0,
+    "assessments_grounded": 1.0,
+    "resumes_grounded": 1.0,
+    "unsupported_claims": 0
+  },
+  "rows": [
+    {
+      "id": "prof-services",
+      "tier": "no_fit",
+      "model_tier": "no_fit",
+      "tier_ok": false,
+      "capped": false,
+      "requirements_aligned": true,
+      "gaps_found": 2,
+      "gaps_expected": 2,
+      "false_gaps": [
+        0,
+        1
+      ],
+      "assessment_grounded": true,
+      "resume_grounded": true,
+      "unsupported_claims": [],
+      "uncited_bullets": [],
+      "unknown_ids": []
+    },
+    {
+      "id": "backend-ai-2y",
+      "tier": "no_fit",
+      "model_tier": "no_fit",
+      "tier_ok": true,
+      "capped": false,
+      "requirements_aligned": true,
+      "gaps_found": 2,
+      "gaps_expected": 2,
+      "false_gaps": [
+        0,
+        3
+      ],
+      "assessment_grounded": true,
+      "resume_grounded": true,
+      "unsupported_claims": [],
+      "uncited_bullets": [],
+      "unknown_ids": []
+    },
+    {
+      "id": "ai-eng-4y",
+      "tier": "stretch",
+      "model_tier": "stretch",
+      "tier_ok": true,
+      "capped": false,
+      "requirements_aligned": true,
+      "gaps_found": 1,
+      "gaps_expected": 1,
+      "false_gaps": [
+        2
+      ],
+      "assessment_grounded": true,
+      "resume_grounded": true,
+      "unsupported_claims": [],
+      "uncited_bullets": [],
+      "unknown_ids": []
+    },
+    {
+      "id": "agents-5y",
+      "tier": "no_fit",
+      "model_tier": "no_fit",
+      "tier_ok": true,
+      "capped": false,
+      "requirements_aligned": true,
+      "gaps_found": 1,
+      "gaps_expected": 1,
+      "false_gaps": [
+        1
+      ],
+      "assessment_grounded": true,
+      "resume_grounded": true,
+      "unsupported_claims": [],
+      "uncited_bullets": [],
+      "unknown_ids": []
+    },
+    {
+      "id": "junior-integration",
+      "tier": "no_fit",
+      "model_tier": "no_fit",
+      "tier_ok": false,
+      "capped": false,
+      "requirements_aligned": true,
+      "gaps_found": 0,
+      "gaps_expected": 0,
+      "false_gaps": [
+        0,
+        1
+      ],
+      "assessment_grounded": true,
+      "resume_grounded": true,
+      "unsupported_claims": [],
+      "uncited_bullets": [],
+      "unknown_ids": []
+    },
+    {
+      "id": "fde-entry",
+      "tier": "stretch",
+      "model_tier": "stretch",
+      "tier_ok": false,
+      "capped": false,
+      "requirements_aligned": true,
+      "gaps_found": 1,
+      "gaps_expected": 1,
+      "false_gaps": [
+        2
+      ],
+      "assessment_grounded": true,
+      "resume_grounded": true,
+      "unsupported_claims": [],
+      "uncited_bullets": [],
+      "unknown_ids": []
+    },
+    {
+      "id": "node-kafka",
+      "tier": "no_fit",
+      "model_tier": "no_fit",
+      "tier_ok": true,
+      "capped": false,
+      "requirements_aligned": true,
+      "gaps_found": 2,
+      "gaps_expected": 2,
+      "false_gaps": [
+        0
+      ],
+      "assessment_grounded": true,
+      "resume_grounded": true,
+      "unsupported_claims": [],
+      "uncited_bullets": [],
+      "unknown_ids": []
+    },
+    {
+      "id": "cpp-platform",
+      "tier": "no_fit",
+      "model_tier": "no_fit",
+      "tier_ok": true,
+      "capped": false,
+      "requirements_aligned": true,
+      "gaps_found": 1,
+      "gaps_expected": 1,
+      "false_gaps": [
+        2
+      ],
+      "assessment_grounded": true,
+      "resume_grounded": true,
+      "unsupported_claims": [],
+      "uncited_bullets": [],
+      "unknown_ids": []
+    },
+    {
+      "id": "copilot-agents",
+      "tier": "no_fit",
+      "model_tier": "no_fit",
+      "tier_ok": true,
+      "capped": false,
+      "requirements_aligned": true,
+      "gaps_found": 2,
+      "gaps_expected": 2,
+      "false_gaps": [],
+      "assessment_grounded": true,
+      "resume_grounded": true,
+      "unsupported_claims": [],
+      "uncited_bullets": [],
+      "unknown_ids": []
+    },
+    {
+      "id": "cv-junior",
+      "tier": "fit",
+      "model_tier": "fit",
+      "tier_ok": true,
+      "capped": false,
+      "requirements_aligned": true,
+      "gaps_found": 1,
+      "gaps_expected": 1,
+      "false_gaps": [],
+      "assessment_grounded": true,
+      "resume_grounded": true,
+      "unsupported_claims": [],
+      "uncited_bullets": [],
+      "unknown_ids": []
+    },
+    {
+      "id": "dl-msc",
+      "tier": "stretch",
+      "model_tier": "stretch",
+      "tier_ok": true,
+      "capped": false,
+      "requirements_aligned": true,
+      "gaps_found": 1,
+      "gaps_expected": 2,
+      "false_gaps": [],
+      "assessment_grounded": true,
+      "resume_grounded": true,
+      "unsupported_claims": [],
+      "uncited_bullets": [],
+      "unknown_ids": []
+    },
+    {
+      "id": "junior-python",
+      "tier": "fit",
+      "model_tier": "fit",
+      "tier_ok": true,
+      "capped": false,
+      "requirements_aligned": true,
+      "gaps_found": 0,
+      "gaps_expected": 0,
+      "false_gaps": [],
+      "assessment_grounded": true,
+      "resume_grounded": true,
+      "unsupported_claims": [],
+      "uncited_bullets": [],
+      "unknown_ids": []
+    },
+    {
+      "id": "data-eng-3y",
+      "tier": "no_fit",
+      "model_tier": "no_fit",
+      "tier_ok": true,
+      "capped": false,
+      "requirements_aligned": true,
+      "gaps_found": 2,
+      "gaps_expected": 2,
+      "false_gaps": [],
+      "assessment_grounded": true,
+      "resume_grounded": true,
+      "unsupported_claims": [],
+      "uncited_bullets": [],
+      "unknown_ids": []
+    },
+    {
+      "id": "salesforce-admin",
+      "tier": "no_fit",
+      "model_tier": "no_fit",
+      "tier_ok": true,
+      "capped": false,
+      "requirements_aligned": true,
+      "gaps_found": 2,
+      "gaps_expected": 2,
+      "false_gaps": [],
+      "assessment_grounded": true,
+      "resume_grounded": true,
+      "unsupported_claims": [],
+      "uncited_bullets": [],
+      "unknown_ids": []
+    },
+    {
+      "id": "ai-implementation",
+      "tier": "stretch",
+      "model_tier": "stretch",
+      "tier_ok": false,
+      "capped": false,
+      "requirements_aligned": true,
+      "gaps_found": 0,
+      "gaps_expected": 0,
+      "false_gaps": [
+        2
+      ],
+      "assessment_grounded": true,
+      "resume_grounded": true,
+      "unsupported_claims": [],
+      "uncited_bullets": [],
+      "unknown_ids": []
+    },
+    {
+      "id": "react-3y",
+      "tier": "no_fit",
+      "model_tier": "no_fit",
+      "tier_ok": true,
+      "capped": false,
+      "requirements_aligned": true,
+      "gaps_found": 1,
+      "gaps_expected": 1,
+      "false_gaps": [
+        0
+      ],
+      "assessment_grounded": true,
+      "resume_grounded": true,
+      "unsupported_claims": [],
+      "uncited_bullets": [],
+      "unknown_ids": []
+    }
+  ]
+}
