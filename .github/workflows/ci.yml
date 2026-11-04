@@ -1,5 +1,10 @@
 name: ci
-on: [push, pull_request]
+# Automatic triggers (push / pull_request) are paused while GitHub Actions is
+# unavailable on this account. Run manually from the Actions tab, and restore
+# the triggers once Actions is back.
+on:
+  workflow_dispatch:
+
 permissions:
   contents: read
 jobs:

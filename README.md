@@ -1,5 +1,7 @@
 # Grounded Job Agent
 
+![license](https://img.shields.io/badge/license-MIT-blue) ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB) ![evals](https://img.shields.io/badge/evals-0%20unsupported%20claims-2ea44f)
+
 An AI pipeline that scores how well a candidate fits a job and tailors their CV, **using only claims it can trace back to an evidence library**. Every generated bullet cites its sources, code checks the draft before a PDF is produced, and a person approves the result. The agent never applies on its own.
 
 ![Demo: requirement-by-requirement fit assessment with cited evidence and a tailored CV](docs/demo.jpg)
