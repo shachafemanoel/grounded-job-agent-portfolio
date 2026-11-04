@@ -6,7 +6,7 @@ An AI pipeline that scores how well a candidate fits a job and tailors their CV,
 
 ![Demo: requirement-by-requirement fit assessment with cited evidence and a tailored CV](docs/demo.jpg)
 
-**Try it:** download the [`demo/`](demo/) folder and open `demo/index.html`. It shows four example runs, including one Hebrew job posting, with a fictional candidate and downloadable CV PDFs. No install or API key needed.
+**Try it:** [open the live demo](https://shachafemanoel.github.io/grounded-job-agent-portfolio/demo/), or download the [`demo/`](demo/) folder and open `demo/index.html`. It shows four example runs, including one Hebrew job posting, with a fictional candidate and downloadable CV PDFs. No install or API key needed.
 
 ## The problem
 
