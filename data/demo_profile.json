@@ -35,7 +35,7 @@
     },
     {
       "id": "E5",
-      "claim": "Freelance: built the backend of an order-management platform with Node.js, PostgreSQL, Redis and JWT authentication, plus a React frontend; integrated order intake from WordPress.",
+      "claim": "Independent SaaS project: built the backend of an order-management platform with Node.js, PostgreSQL, Redis and JWT authentication, plus a React frontend; integrated order intake from WordPress.",
       "skills": [
         "node.js",
         "postgresql",
