@@ -78,6 +78,10 @@ Optional semantic retrieval: `pip install -e ".[rag]"`, then pass `--embedder se
 
 Python · Pydantic (structured outputs) · Anthropic SDK (provider adapter) · NumPy and fastembed (retrieval) · ReportLab and pypdf (PDF generation and checks) · pytest
 
+## Security
+
+No credentials are committed. Copy [`.env.example`](.env.example) to `.env` for a local run. The `.gitignore` blocks env files, keys and local data; [`.gitleaks.toml`](.gitleaks.toml) and [`.pre-commit-config.yaml`](.pre-commit-config.yaml) can scan staged changes (`pip install pre-commit && pre-commit install`).
+
 ## Scope
 
 This public edition is exported from my private job-search tooling with a fresh Git history. The candidate profile and all job data are fictional. Live job-board ingestion, real profiles and application history stay private. The Claude adapter is included but wasn't evaluated in this edition. Licensed under [MIT](LICENSE).
