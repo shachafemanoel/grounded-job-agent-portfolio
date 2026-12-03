@@ -1,0 +1,21 @@
+# gitleaks: default rules + allowlist for placeholders, examples and tests
+title = "Portfolio privacy scan"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "placeholders, examples, and test fixtures"
+paths = [
+  '''(^|/)\.env(\.[a-z]+)?\.example$''',
+  '''(^|/)\.env\.(demo|test)\.example$''',
+  '''.*\.template$''',
+  '''.*\.example(\.|$)''',
+  '''.*secret-example\.ya?ml$''',
+  '''(^|/)package-lock\.json$''',
+]
+regexes = [
+  '''(?i)(your|change|replace|example|placeholder|dummy|test)[-_a-z0-9]*(key|secret|token|password)''',
+  '''(?i)replace[-_ ]?me''',
+  '''(?i)YOUR_[A-Z0-9_]+''',
+]
